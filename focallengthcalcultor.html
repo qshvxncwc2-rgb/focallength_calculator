@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focal Length Calculator</title>
+  <style>
+    /* Page Background */
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Container */
+    .calculator {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 50px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Header */
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #ffeb3b;
+    }
+
+    /* Inputs */
+    input[type="number"] {
+      padding: 10px;
+      margin: 10px 0;
+      width: 80%;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    /* Button */
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffeb3b;
+      color: #000;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Result */
+    #result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #00ffea;
+    }
+
+    /* Simple fade-in animation */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Animated floating circle background */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 10s infinite linear;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0);}
+      50% {transform: translateY(-100px);}
+      100% {transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating circles for decoration -->
+  <div class="circle" style="width: 100px; height: 100px; top: 10%; left: 20%; animation-duration: 12s;"></div>
+  <div class="circle" style="width: 150px; height: 150px; top: 70%; left: 60%; animation-duration: 15s;"></div>
+  <div class="circle" style="width: 80px; height: 80px; top: 50%; left: 80%; animation-duration: 10s;"></div>
+
+  <div class="calculator">
+    <h1>Focal Length Calculator</h1>
+    <p>Enter Object Distance (u) and Image Distance (v)</p>
+    <input type="number" id="objectDistance" placeholder="Object Distance (cm)" />
+    <input type="number" id="imageDistance" placeholder="Image Distance (cm)" />
+    <br>
+    <button onclick="calculateFocalLength()">Calculate Focal Length</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateFocalLength() {
+      let u = parseFloat(document.getElementById('objectDistance').value);
+      let v = parseFloat(document.getElementById('imageDistance').value);
+
+      if (!u || !v) {
+        document.getElementById('result').innerHTML = "Please enter valid numbers!";
+        return;
+      }
+
+      // Focal length formula: 1/f = 1/u + 1/v
+      let f = 1 / ((1/v) + (1/u));
+      f = f.toFixed(2);
+
+      document.getElementById('result').innerHTML = `Focal Length (f) = ${f} cm`;
+    }
+  </script>
+</body>
+</html>
